@@ -7,6 +7,8 @@ React·Vue·jQuery·Bootstrap·Tailwind 같은 외부 라이브러리 없이, �
 - **배포 URL**: https://newids.github.io/codyssey-b1-1/
 - **저장소**: https://github.com/newids/codyssey-b1-1
 - **디자인 캔버스(Claude Design)**: https://claude.ai/code/artifact/a96c9e55-c9b6-49f7-af60-e68cd0eea9ee
+- **시연 재생기**: https://newids.github.io/codyssey-b1-1/demo/player/
+- **모션 그래픽**: https://newids.github.io/codyssey-b1-1/demo/video/
 - **문서**: [미션 수행 가이드](docs/GUIDE.md) · [평가 설명서](docs/EVALUATION.md) · [과제 목표 6개 상세 답변](docs/OBJECTIVES.md) · [초보 개발자용 5분 답변](docs/OBJECTIVES-BEGINNER.md)
 
 ## 문서
@@ -43,6 +45,56 @@ React·Vue·jQuery·Bootstrap·Tailwind 같은 외부 라이브러리 없이, �
 | Q5. fetch · async/await | ![Q5 fetch · async/await 인포그래픽 (ChatGPT)](infographic/5_fetch_async_await_ChatGPT.png) | ![Q5 fetch · async/await 인포그래픽 (Gemini)](infographic/5_fetch_async_await_Gemini.png) |
 | Q6. DOM Tree | ![Q6 DOM Tree 인포그래픽 (ChatGPT)](infographic/6_DOMTree_ChatGPT.png) | ![Q6 DOM Tree 인포그래픽 (Gemini)](infographic/6_DOMTree_Gemini.png) |
 
+## 시연 자료
+
+두 자료 모두 설치 없이 브라우저에서 열립니다. 포트폴리오 본체와 같이 외부 라이브러리를 쓰지 않았습니다.
+
+### 시연 재생기 (`demo/player/`)
+
+평가 문항 순서대로 동작을 한 단계씩 재생합니다. 왼쪽에는 실제 화면, 오른쪽에는 그 순간의 이벤트, 상태, DOM 변화와 코드가 나옵니다.
+
+- **기능 시연**: 반응형, 다크 모드, 메뉴, 스크롤, API 성공과 실패, 폼, 보너스 (문항 1-1 ~ 1-5)
+- **코드 설명**: 파일 분리부터 설계 이유, 제약 확인까지 (문항 2-1 ~ 4-2)
+- **조작**: `Space` 재생과 일시 정지, `←` `→` 이전과 다음 단계, `Enter` 다음 동작. "동작마다 멈춤"을 켜면 설명하면서 넘길 수 있습니다.
+- **소리**: "소리 켜기"나 `M`을 누르면 단계 설명을 읽는 나레이션, 효과음, 배경 음악이 나옵니다. 처음에는 꺼져 있습니다.
+- 주소 끝에 `#theme`, `#api`, `#form`처럼 장 이름을 붙이면 그 장부터 시작합니다.
+
+### 모션 그래픽 (`demo/video/`)
+
+[미션 수행 가이드](docs/GUIDE.md)의 Phase 0~7과 결과를 약 2분 20초로 보여 줍니다. "소리 켜기"나 `M`을 누르면 나레이션, 효과음, 배경 음악이 나옵니다. 연출은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 레시피 8개를 참고해 새로 구현했습니다.
+
+| 장면 | 내용 | 참고한 레시피 |
+| --- | --- | --- |
+| 소개 | 문구를 썼다 지우고 고쳐 쓰는 제목 | `typewriter-moves` |
+| 구조 (Phase 0) | `div` 상자가 떠올랐다가 시맨틱 태그가 되어 내려앉음 | `element-body-moves` |
+| 토큰 (Phase 1) | CSS 변수 값이 바뀌며 화면 전체가 어두워짐 | 없음 |
+| 반응형 (Phase 2) | 화면 폭 숫자가 굴러가고 창이 넓어짐 | `vertical-word-roll-blur-cycle` |
+| 인터랙션 (Phase 3) | 완성된 페이지 위를 낮게 날며 요소가 내려앉음 | `graze-face-tour` |
+| API (Phase 4) | 저장소 카드가 쌓이며 숫자가 올라감 | `list-stack-press` |
+| 폼 (Phase 5) | 이메일을 치는 동안 형식 검사 결과가 바뀜 | `glass-pill-dictation-typing` |
+| 연결 | JS 파일 7개가 한 페이지에 동시에 연결됨 | `integration-hub-map` |
+| 결과 | 실제 화면이 넘어가며 동사가 바뀜 | `word-relay-filmstrip` |
+| 배포 (Phase 6~7) | 배포 주소와 정리 | 없음 |
+
+### 소리 (`demo/sound/`)
+
+- **나레이션**: 사람이 녹음한 목소리가 아니라 공개 모델 Supertonic 3(OpenRAIL-M)으로 만든 AI 음성입니다. 화면 자막을 읽습니다.
+- **배경 음악, 효과음**: 외부 음원 없이 Python(numpy)으로 합성했습니다.
+
+### 다시 만들기
+
+포트폴리오를 고치면 화면과 코드 기록도 다시 만들어야 합니다. Playwright가 필요하고, 소리와 영상 파일을 만들 때는 ffmpeg도 필요합니다. 소리는 [uv](https://docs.astral.sh/uv/)로 실행하며, 음성은 문구를 고친 문장만 새로 만듭니다.
+
+```bash
+export PLAYWRIGHT=<playwright-core 폴더 경로>
+node demo/player/record/index.mjs   # 재생기의 화면과 상태 기록
+node demo/video/capture.mjs         # 모션 그래픽에 쓰는 화면
+uv run --python 3.13 --with supertonic --with soundfile --with numpy python demo/sound/build.py   # 나레이션, 음악, 효과음
+node demo/video/record.mjs          # film.mp4 저장 (git에는 올리지 않음)
+node --test demo/test/*.test.mjs    # 기록과 현재 소스가 맞는지 검사 (Playwright 불필요)
+python3 -m unittest discover -s demo/sound -p "test_*.py"   # 숫자와 영어를 읽는 규칙 검사
+```
+
 ## 사용 기술
 
 | 영역 | 내용 |
@@ -69,6 +121,10 @@ docs/GUIDE.md       미션 수행 가이드
 docs/EVALUATION.md  평가 설명서 (요구사항 매핑 · QA · 평가 문항 대응표)
 docs/OBJECTIVES.md  과제 목표 6개 상세 답변
 docs/OBJECTIVES-BEGINNER.md  과제 목표 6개 초보 개발자용 5분 답변
+demo/player/        시연 재생기 (record/는 화면과 상태를 기록하는 스크립트)
+demo/video/         모션 그래픽
+demo/sound/         나레이션, 배경 음악, 효과음을 만드는 스크립트
+demo/test/          시연 자료 테스트
 infographic/        과제 목표 6개 인포그래픽 (ChatGPT · Gemini 각 1장)
 ```
 

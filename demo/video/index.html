@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1-1 포트폴리오 제작 과정 모션 그래픽</title>
+  <meta name="description" content="미션 가이드의 단계를 따라 순수 HTML, CSS, JavaScript 포트폴리오를 만드는 과정과 결과를 보여 줍니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="film.css" />
+</head>
+<body>
+  <h1 class="sr">포트폴리오 제작 과정 모션 그래픽</h1>
+  <main id="screen"><div id="stage" role="img" aria-label="가이드 Phase 0부터 7까지 포트폴리오를 만드는 과정과 결과"></div></main>
+  <footer>
+    <nav id="track" aria-label="장면 이동"></nav>
+    <div id="keys">
+      <button type="button" id="play">재생</button>
+      <button type="button" id="prev">이전 장면</button>
+      <button type="button" id="next">다음 장면</button>
+      <button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+      <button type="button" id="full">전체 화면</button>
+      <a href="../player/index.html">시연 재생기</a>
+      <span id="time"></span>
+    </div>
+  </footer>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="scenes-build.js"></script>
+  <script defer src="scenes-motion.js"></script>
+  <script defer src="scenes-result.js"></script>
+  <script defer src="film.js"></script>
+</body>
+</html>

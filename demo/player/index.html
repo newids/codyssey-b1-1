@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1-1 포트폴리오 시연 재생기</title>
+  <meta name="description" content="순수 HTML, CSS, JavaScript로 만든 포트폴리오의 동작을 평가 문항 순서로 재생합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="player.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>포트폴리오 시연 재생기</h1>
+    <nav class="links" aria-label="관련 페이지">
+      <a href="../../index.html">실제 페이지</a>
+      <a href="../video/index.html">모션 그래픽</a>
+    </nav>
+    <nav id="programs" aria-label="시연 선택"></nav>
+  </header>
+
+  <main id="stage">
+    <section class="caption" aria-label="설명" aria-live="polite">
+      <ol id="flow" aria-label="이 동작의 단계"></ol>
+      <p id="cap"></p>
+      <p id="why"></p>
+    </section>
+
+    <section class="screen" id="screen" aria-label="페이지 화면">
+      <div class="page" id="page">
+        <img id="shotOld" alt="" aria-hidden="true" />
+        <img id="shot" alt="" />
+        <div id="spots" aria-hidden="true"></div>
+        <svg id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1.200 3.500 7.300-3.200 1.500-3.400-7.700L4 20z" /></svg>
+      </div>
+    </section>
+
+    <section class="inside" id="inside" aria-label="코드에서 일어난 일">
+      <ol class="chain">
+        <li id="p-event"><h2>이벤트</h2><div></div></li>
+        <li id="p-state"><h2>상태</h2><div></div></li>
+        <li id="p-dom"><h2>화면</h2><div></div></li>
+      </ol>
+      <div class="code" id="code" tabindex="0" role="region" aria-label="소스 코드"></div>
+    </section>
+
+    <section class="intro" id="intro" aria-label="장 소개">
+      <div>
+        <p id="introLabel"></p>
+        <h2 id="introTitle"></h2>
+        <p id="introDesc"></p>
+        <p class="check"><b>확인할 평가 문항</b><span id="introCheck"></span></p>
+      </div>
+      <img id="introShot" alt="" />
+    </section>
+  </main>
+
+  <footer class="controls">
+    <nav id="chapters" aria-label="장 선택"></nav>
+    <div class="buttons">
+      <button type="button" id="play" class="primary">재생</button>
+      <button type="button" id="prev">이전 단계</button>
+      <button type="button" id="next">다음 단계</button>
+      <button type="button" id="nextAction" class="wide-only">다음 동작</button>
+      <button type="button" id="pauseMode" aria-pressed="false">동작마다 멈춤</button>
+      <button type="button" id="speed">속도 1배</button>
+      <button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+      <button type="button" id="full" class="wide-only">전체 화면</button>
+      <span id="count"></span>
+    </div>
+  </footer>
+  <script defer src="data.js"></script>
+  <script defer src="sound/voice.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="player.js"></script>
+</body>
+</html>

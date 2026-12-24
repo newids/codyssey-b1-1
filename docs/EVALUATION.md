@@ -12,6 +12,8 @@
 | --- | --- |
 | GitHub 저장소 URL | https://github.com/newids/codyssey-b1-1 |
 | 배포 URL (GitHub Pages) | https://newids.github.io/codyssey-b1-1/ |
+| 시연 재생기 | https://newids.github.io/codyssey-b1-1/demo/player/ — 평가 문항 순서대로 화면, 상태, 코드를 한 단계씩 재생 |
+| 모션 그래픽 | https://newids.github.io/codyssey-b1-1/demo/video/ — 가이드 Phase 0~7의 과정과 결과 |
 | 디자인 캔버스 (Claude Design) | https://claude.ai/code/artifact/a96c9e55-c9b6-49f7-af60-e68cd0eea9ee |
 | 스크린샷 (데스크톱 / 모바일 / 다크 / Projects) | `images/screenshots/desktop-light.jpg` · `mobile-light.jpg` · `desktop-dark.jpg` · `desktop-projects.jpg` — 배포 URL에서 캡쳐 (2026-09-04), README 표에 첨부됨 |
 

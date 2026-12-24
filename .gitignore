@@ -9,3 +9,9 @@
 
 # 로컬 시크릿
 .env
+
+# 시연 자료를 만들 때 생기는 파일
+demo/video/*.mp4
+demo/player/.shots-new/
+demo/video/.shots-new/
+__pycache__/
