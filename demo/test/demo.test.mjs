@@ -85,3 +85,11 @@ test('공개하는 자료에 이메일 주소와 이력서가 없다', () => {
   const published = ['demo/player/data.js', 'demo/video/data.js', 'demo/player/index.html', 'demo/video/index.html'].map(read).join('\n') + film;
   assert.doesNotMatch(published, /[\w.]+@(gmail|naver|daum|kakao)\.|이력서/);
 });
+
+test('첫 화면, 재생기, 영상이 서로 연결되고 재생기와 영상에 저장소 링크가 있다', () => {
+  const [home, player, video] = ['index.html', 'demo/player/index.html', 'demo/video/index.html'].map(read);
+  assert.match(home, /<a href="demo\/player\/index\.html"[^>]*>시연 재생기<\/a>/);
+  assert.match(player, /<a href="\.\.\/video\/index\.html"[^>]*>가이드 영상<\/a>/);
+  assert.match(video, /<a href="\.\.\/player\/index\.html"[^>]*>시연 재생기<\/a>/);
+  [player, video].forEach((page) => assert.match(page, /<a class="repo" href="https:\/\/github\.com\/newids\/codyssey-b1-1" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소">/));
+});
