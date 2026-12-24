@@ -1,6 +1,6 @@
 /* 장면을 이어 붙이고 재생한다. */
 (() => {
-  const { scenes, h, css, seg, clamp, setText, EASE } = window.FILM;
+  const { scenes, h, css, seg, clamp, elapsed, setText, EASE } = window.FILM;
   const WIPE = 0.7;
   const POSTER_AT = 7.6; // 재생하기 전에 보여 줄, 제목이 완성된 시각
   const stage = document.getElementById('stage');
@@ -112,7 +112,7 @@
   }
   function tick(stamp) {
     if (!state.isPlaying) return;
-    const moved = state.now + Math.min(0.1, (stamp - last) / 1000);
+    const moved = state.now + elapsed(stamp, last);
     const now = Math.min(duration, nextTime(moved));
     last = stamp;
     state = { now, isPlaying: now < duration };

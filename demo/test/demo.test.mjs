@@ -75,6 +75,15 @@ test('모션 그래픽의 숫자와 정규식이 실제 코드와 같다', () =>
   assert.equal((html.match(/<section\b/g) ?? []).length, FILM_DATA.tags.section);
 });
 
+test('프레임 시각이 재생을 시작한 시각보다 앞서도 시간이 뒤로 가지 않는다', () => {
+  const window = {};
+  vm.runInNewContext(read('demo/video/engine.js'), { window });
+  const { elapsed } = window.FILM;
+  assert.equal(elapsed(1000, 1008), 0);
+  assert.equal(elapsed(1016, 1000), 0.016);
+  assert.equal(elapsed(9000, 1000), 0.1);
+});
+
 test('모션 그래픽이 쓰는 화면이 모두 있다', () => {
   const names = [...film.matchAll(/shot\('([^']+)'\)|'(api-[a-z]+|hero-[a-z]+|form-error|w375|phone-[a-z]+)'/g)].map(([, a, b]) => a ?? b);
   assert.ok(names.length > 8);

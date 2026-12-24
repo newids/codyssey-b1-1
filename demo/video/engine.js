@@ -2,6 +2,8 @@
 window.FILM = (() => {
   const F = 1 / 30; // 참고한 레시피의 시간 단위(30fps 프레임)
   const clamp = (x, low = 0, high = 1) => Math.max(low, Math.min(high, x));
+  /** 지난 프레임부터 흐른 초. requestAnimationFrame이 주는 시각은 재생을 시작한 시각보다 앞설 수 있어 0보다 작아지지 않게 한다 */
+  const elapsed = (stamp, last) => clamp((stamp - last) / 1000, 0, 0.1);
   const lerp = (a, b, p) => a + (b - a) * p;
   const EASE = {
     line: (p) => p,
@@ -57,5 +59,5 @@ window.FILM = (() => {
 
   const scenes = [];
   const define = (scene) => scenes.push(scene);
-  return { F, EASE, clamp, lerp, seg, pulse, mix, h, svg, css, place, shot, reveal, setText, shadowPair, define, scenes, data: window.FILM_DATA };
+  return { F, EASE, clamp, elapsed, lerp, seg, pulse, mix, h, svg, css, place, shot, reveal, setText, shadowPair, define, scenes, data: window.FILM_DATA };
 })();
