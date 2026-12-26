@@ -1,5 +1,6 @@
 // 모션 그래픽을 1920x1080, 30fps 영상으로 녹화한다. Playwright와 ffmpeg가 필요하다.
 // 사용법: PLAYWRIGHT=<playwright-core 경로> node demo/video/record.mjs [저장할 파일]
+//         PLAYWRIGHT=<playwright-core 경로> node demo/video/record.mjs --page demo/evaluation [저장할 파일]
 // 소리는 demo/sound/build.py가 만든 sound/film.m4a를 합친다.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -7,12 +8,15 @@ import { mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { cpus, tmpdir } from 'node:os';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+const VIDEO = path.dirname(fileURLToPath(import.meta.url));
+const { values, positionals } = parseArgs({ options: { page: { type: 'string', default: VIDEO } }, allowPositionals: true });
+const HERE = path.resolve(values.page);
 const FPS = 30;
 const WORKERS = Math.max(2, Math.min(6, Math.floor(cpus().length / 2)));
-const target = path.resolve(process.argv[2] ?? path.join(HERE, 'film.mp4'));
+const target = path.resolve(positionals[0] ?? path.join(HERE, HERE === VIDEO ? 'film.mp4' : `${path.basename(HERE)}.mp4`));
 const SOUND = path.join(HERE, 'sound/film.m4a');
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? 'playwright-core');
 
@@ -24,7 +28,7 @@ async function finish(child) {
 async function openFilm(browser) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1300 } });
   await page.goto(`${pathToFileURL(path.join(HERE, 'index.html'))}#still`);
-  await page.addStyleTag({ content: '#screen{position:fixed!important;inset:0 auto auto 0;width:1920px;height:1080px}footer{display:none!important}' });
+  await page.addStyleTag({ content: '#screen{position:fixed!important;z-index:99;inset:0 auto auto 0;width:1920px;height:1080px;max-height:none!important;border-radius:0!important}footer{display:none!important}' });
   await page.evaluate(async () => { await window.film.ready; dispatchEvent(new Event('resize')); });
   return page;
 }

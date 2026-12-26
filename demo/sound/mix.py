@@ -21,6 +21,9 @@ MIX = {
     "소개": (0.9, 0.3, 0.0, 0.0, 0.5), "구조": (0.8, 0.8, 0.4, 0.0, 0.0), "토큰": (0.8, 0.9, 0.7, 0.0, 0.3),
     "반응형": (0.8, 1.0, 0.8, 0.6, 0.0), "인터랙션": (1.0, 0.5, 0.6, 0.3, 0.9), "API": (0.8, 1.0, 0.9, 0.8, 0.0),
     "폼": (0.8, 0.8, 0.7, 0.5, 0.2), "연결": (0.9, 0.9, 1.0, 0.8, 0.5), "결과": (0.9, 1.0, 1.0, 1.0, 0.6), "배포": (1.0, 0.6, 0.7, 0.0, 1.0),
+    # 평가 답변 영상. 답변을 듣기 쉽도록 악기를 적게 쓴다.
+    "질문": (1.0, 0.4, 0.3, 0.0, 0.8), "동작": (0.8, 0.8, 0.6, 0.4, 0.2),
+    "흐름": (0.8, 0.9, 0.8, 0.5, 0.0), "설계": (0.9, 0.8, 0.6, 0.2, 0.4),
 }
 PLAYER_EFFECTS = {"click": 0, "pop": 3, "ok": 0, "error": 0, "chime": 2, "move": 0}
 
@@ -66,9 +69,10 @@ def duck(lines, length, depth):
 
 def layer_gain(index, scenes, length):
     """장면이 바뀔 때 악기 크기를 서서히 옮긴다."""
-    points = [(0.0, MIX[scenes[0]["name"]][index])]
-    for before, scene in zip(scenes, scenes[1:]):
-        points += [(scene["at"] - 0.3, MIX[before["name"]][index]), (scene["at"] + 1.2, MIX[scene["name"]][index])]
+    names = [scene.get("mix", scene["name"]) for scene in scenes]
+    points = [(0.0, MIX[names[0]][index])]
+    for scene, before, after in zip(scenes[1:], names, names[1:]):
+        points += [(scene["at"] - 0.3, MIX[before][index]), (scene["at"] + 1.2, MIX[after][index])]
     return np.interp(np.arange(length) / RATE, *zip(*points))
 
 
@@ -92,8 +96,8 @@ def with_starts(scenes):
     return [{**scene, "at": float(at)} for scene, at in zip(scenes, starts)]
 
 
-def write_film_sound(captions, voices, folder):
-    scenes, rng = with_starts(captions["film"]), np.random.default_rng(SEED)
+def write_film_sound(scenes, voices, folder):
+    scenes, rng = with_starts(scenes), np.random.default_rng(SEED)
     duration = scenes[-1]["at"] + scenes[-1]["dur"]
     length, lines = int(duration * RATE), place_lines(scenes, voices)
     t = np.arange(length) / RATE
@@ -103,7 +107,7 @@ def write_film_sound(captions, voices, folder):
     track = track + film_effects(scenes, duration, rng) * EFFECT_GAIN * duck(lines, length, EFFECT_DUCK)
     gain = LOUDNESS - loudness(track)
     save(track, os.path.join(folder, "film.m4a"), ["volume={:.2f}dB".format(gain), "alimiter=limit=0.8:level=false"])
-    print("모션 그래픽 소리 {:.1f}초".format(duration))
+    print("{}: {:.1f}초".format(os.path.relpath(os.path.join(folder, "film.m4a")), duration))
 
 
 def write_player_sounds(folder):

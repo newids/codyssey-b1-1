@@ -13,6 +13,9 @@ WORDS = {
     "HTML": "에이치티엠엘", "CSS": "씨에스에스", "JS": "제이에스", "API": "에이피아이", "URL": "유알엘",
     "Flexbox": "플렉스박스", "Grid": "그리드", "Hero": "히어로", "About": "어바웃", "Esc": "이에스씨", "dark": "다크", "light": "라이트",
     "abc": "에이비씨", "X": "엑스",
+    "B1-1": "비 일 다시 일", "contactForm.js": "컨택트 폼 제이에스", "theme.js": "테마 제이에스", "response.ok": "리스폰스 오케이", "fetch": "페치", "catch": "캐치", "join": "조인",
+    "repos": "리포스", "footer": "푸터", "HTTP": "에이치티티피", "auto-fit": "오토 핏", "minmax": "민맥스", "max-width": "맥스 위드",
+    "ol": "오엘", "dl": "디엘", "id": "아이디", "class": "클래스", "data": "데이터",
 }
 UNITS = {"px": "픽셀", "%": "퍼센트", "ms": "밀리초"}
 NATIVE = {"0건": "영 건"}

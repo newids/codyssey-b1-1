@@ -9,6 +9,7 @@ React·Vue·jQuery·Bootstrap·Tailwind 같은 외부 라이브러리 없이, �
 - **디자인 캔버스(Claude Design)**: https://claude.ai/code/artifact/a96c9e55-c9b6-49f7-af60-e68cd0eea9ee
 - **시연 재생기**: https://newids.github.io/codyssey-b1-1/demo/player/
 - **모션 그래픽**: https://newids.github.io/codyssey-b1-1/demo/video/
+- **평가 답변 영상**: https://newids.github.io/codyssey-b1-1/demo/evaluation/
 - **문서**: [미션 수행 가이드](docs/GUIDE.md) · [평가 설명서](docs/EVALUATION.md) · [과제 목표 6개 상세 답변](docs/OBJECTIVES.md) · [초보 개발자용 5분 답변](docs/OBJECTIVES-BEGINNER.md)
 
 ## 문서
@@ -47,7 +48,7 @@ React·Vue·jQuery·Bootstrap·Tailwind 같은 외부 라이브러리 없이, �
 
 ## 시연 자료
 
-두 자료 모두 설치 없이 브라우저에서 열립니다. 포트폴리오 본체와 같이 외부 라이브러리를 쓰지 않았습니다.
+세 자료 모두 설치 없이 브라우저에서 열립니다. 포트폴리오 본체와 같이 외부 라이브러리를 쓰지 않았습니다.
 
 ### 시연 재생기 (`demo/player/`)
 
@@ -76,6 +77,15 @@ React·Vue·jQuery·Bootstrap·Tailwind 같은 외부 라이브러리 없이, �
 | 결과 | 실제 화면이 넘어가며 동사가 바뀜 | `word-relay-filmstrip` |
 | 배포 (Phase 6~7) | 배포 주소와 정리 | 없음 |
 
+### 평가 답변 영상 (`demo/evaluation/`)
+
+평가 문항 15개를 하나씩 보여 주고 실제 화면과 저장소의 코드로 답합니다. 연출은 모션 그래픽과 같은 레시피 8개를 다른 장면으로 다시 구현했습니다.
+
+- 오른쪽 목록에서 문항을 고를 수 있고, 화면 아래에 같은 답변이 글로 나옵니다.
+- 주소 끝에 `#2-3`처럼 문항 번호를 붙이면 그 질문부터 시작합니다.
+- 응답을 바꿔 재현한 화면이나 비교용 예시 코드는 화면에 따로 표시했습니다.
+- 문항별 시작 시각은 `demo/evaluation/chapters.json`에 있습니다.
+
 ### 소리 (`demo/sound/`)
 
 - **나레이션**: 사람이 녹음한 목소리가 아니라 공개 모델 Supertonic 3(OpenRAIL-M)으로 만든 AI 음성입니다. 화면 자막을 읽습니다.
@@ -91,6 +101,8 @@ node demo/player/record/index.mjs   # 재생기의 화면과 상태 기록
 node demo/video/capture.mjs         # 모션 그래픽에 쓰는 화면
 uv run --python 3.13 --with supertonic --with soundfile --with numpy python demo/sound/build.py   # 나레이션, 음악, 효과음
 node demo/video/record.mjs          # film.mp4 저장 (git에는 올리지 않음)
+node demo/evaluation/facts.mjs      # 평가 답변 영상에 나오는 코드와 숫자
+node demo/video/record.mjs --page demo/evaluation   # evaluation.mp4 저장 (git에는 올리지 않음)
 node --test demo/test/*.test.mjs    # 기록과 현재 소스가 맞는지 검사 (Playwright 불필요)
 python3 -m unittest discover -s demo/sound -p "test_*.py"   # 숫자와 영어를 읽는 규칙 검사
 ```
@@ -123,6 +135,7 @@ docs/OBJECTIVES.md  과제 목표 6개 상세 답변
 docs/OBJECTIVES-BEGINNER.md  과제 목표 6개 초보 개발자용 5분 답변
 demo/player/        시연 재생기 (record/는 화면과 상태를 기록하는 스크립트)
 demo/video/         모션 그래픽
+demo/evaluation/    평가 답변 영상
 demo/sound/         나레이션, 배경 음악, 효과음을 만드는 스크립트
 demo/test/          시연 자료 테스트
 infographic/        과제 목표 6개 인포그래픽 (ChatGPT · Gemini 각 1장)

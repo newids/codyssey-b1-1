@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1-1 포트폴리오 평가 답변 영상</title>
+  <meta name="description" content="평가 문항 15개를 하나씩 보여 주고 실제 화면과 코드로 답합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../video/film.css" />
+  <link rel="stylesheet" href="stage.css" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>포트폴리오 평가 답변 영상</h1>
+    <nav aria-label="관련 페이지">
+      <a href="../../index.html">실제 페이지</a>
+      <a href="../player/index.html">시연 재생기</a>
+      <a href="../video/index.html">가이드 영상</a>
+      <a class="repo" href="https://github.com/newids/codyssey-b1-1" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+    </nav>
+  </header>
+  <div class="player">
+    <main id="screen"><div id="stage" role="img" aria-label="평가 문항과 답변. 같은 내용이 아래에 글로 나옵니다"></div></main>
+    <footer>
+      <nav id="track" aria-label="장면 이동"></nav>
+      <div id="keys">
+        <button type="button" id="play">재생</button>
+        <button type="button" id="prev">이전 문항</button>
+        <button type="button" id="next">다음 문항</button>
+        <button type="button" id="sound" aria-pressed="false">소리 켜기</button>
+        <button type="button" id="full">전체 화면</button>
+        <span id="time"></span>
+      </div>
+    </footer>
+    <section id="answer" tabindex="-1" aria-label="지금 문항의 답변"></section>
+  </div>
+  <nav id="chapters" aria-label="평가 문항 선택"></nav>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <script defer src="script.js"></script>
+  <script defer src="sound/voice.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="../video/engine.js"></script>
+  <script defer src="frame.js"></script>
+  <script defer src="scenes-1.js"></script>
+  <script defer src="scenes-2.js"></script>
+  <script defer src="scenes-3.js"></script>
+  <script defer src="scenes-4.js"></script>
+  <script defer src="closing.js"></script>
+  <script defer src="../video/film.js"></script>
+  <script defer src="page.js"></script>
+</body>
+</html>

@@ -39,7 +39,7 @@ window.FILM = (() => {
   }
   const css = (node, style) => { Object.assign(node.style, style); return node; };
   const place = (node, x, y, w, height) => css(node, { left: `${x}px`, top: `${y}px`, width: `${w}px`, ...(height === undefined ? {} : { height: `${height}px` }) });
-  const shot = (name, className = 'shot') => { const node = h('img', className); node.src = `shots/${name}.webp`; node.alt = ''; return node; };
+  const shot = (name, className = 'shot') => { const node = h('img', className); node.src = `${window.FILM_OPTIONS?.shots ?? 'shots/'}${name}.webp`; node.alt = ''; return node; };
   /** 아래에서 올라오며 나타나고, 정한 시각에 사라진다 */
   const reveal = (node, t, start, { end = Infinity, rise = 30, length = 0.5 } = {}) => {
     const p = seg(t, start, start + length, EASE.out);

@@ -2,7 +2,9 @@
 (() => {
   const { scenes, h, css, seg, clamp, elapsed, setText, EASE } = window.FILM;
   const WIPE = 0.7;
-  const POSTER_AT = 7.6; // 재생하기 전에 보여 줄, 제목이 완성된 시각
+  /* 평가 답변 영상(demo/evaluation)도 이 파일로 재생한다. 다른 점만 FILM_OPTIONS로 받는다.
+   * poster: 멈춰 있을 때 보여 줄 시각. 기본값은 제목이 완성된 시각이다. images: 배경으로만 쓰여 따로 받아 둘 그림 */
+  const { poster = (now) => (now === 0 ? 7.6 : now), images: backgrounds = ['shots/tour.webp'] } = window.FILM_OPTIONS ?? {};
   const stage = document.getElementById('stage');
   const $ = (id) => document.getElementById(id);
 
@@ -36,7 +38,7 @@
     setText(scene.caption, line?.[1] ?? '');
     if (line) {
       const p = seg(t, line[0], line[0] + 0.4, EASE.out);
-      css(scene.caption, { opacity: p * (last ? 1 : 1 - seg(t, scene.dur - 0.35, scene.dur)), transform: `translateY(${(1 - p) * 16}px)` });
+      css(scene.caption, { opacity: p * (last || scene.hold ? 1 : 1 - seg(t, scene.dur - 0.35, scene.dur)), transform: `translateY(${(1 - p) * 16}px)` });
     }
   }
 
@@ -100,7 +102,7 @@
 
   function show() {
     const { now, isPlaying } = state;
-    render(now === 0 && !isPlaying ? POSTER_AT : now);
+    render(isPlaying ? now : poster(now));
     const scene = reel[indexAt(Math.min(now, duration - 1e-4))];
     bars.forEach((button, i) => {
       css(button.querySelector('b'), { width: `${clamp((now - reel[i].at) / reel[i].dur) * 100}%` });
@@ -109,6 +111,7 @@
     setText($('time'), `${format(now)} / ${format(duration)}`);
     setText($('play'), isPlaying ? '일시 정지' : now >= duration ? '다시 보기' : '재생');
     setText($('live'), captionAt(scene, now - scene.at)?.[1] ?? '');
+    stage.dispatchEvent(new CustomEvent('film', { detail: { now, index: reel.indexOf(scene) } }));
   }
   function tick(stamp) {
     if (!state.isPlaying) return;
@@ -132,6 +135,12 @@
   function go(t) {
     state = { ...state, now: clamp(t, 0, duration) };
     toggle(true);
+  }
+  /** 재생 여부는 그대로 두고 위치만 옮긴다 */
+  function seek(t) {
+    state = { ...state, now: clamp(t, 0, duration) };
+    syncSound();
+    show();
   }
   function jump(delta) {
     const index = indexAt(Math.min(state.now, duration - 1e-4));
@@ -160,14 +169,13 @@
   });
   addEventListener('resize', fit);
 
-  /* tour.webp는 배경으로만 쓰여 따로 받아 둔다. 글꼴은 뒤 장면에서만 쓰는 굵기까지 미리 받는다. */
-  const tour = new Image();
-  tour.src = 'shots/tour.webp';
-  const images = [tour, ...stage.querySelectorAll('img')].map((image) => image.decode());
+  /* 배경으로만 쓰는 그림은 따로 받아 둔다. 글꼴은 뒤 장면에서만 쓰는 굵기까지 미리 받는다. */
+  const extra = backgrounds.map((src) => Object.assign(new Image(), { src }));
+  const images = [...extra, ...stage.querySelectorAll('img')].map((image) => image.decode());
   const text = stage.textContent;
   const fonts = ['500 1em Hahmlet', '600 1em Hahmlet', '700 1em Hahmlet', ...[400, 500, 600, 700].map((w) => `${w} 1em "IBM Plex Sans KR"`), ...[400, 500, 600].map((w) => `${w} 1em "IBM Plex Mono"`)].map((font) => document.fonts.load(font, text));
   const ready = Promise.all([...images, ...fonts]);
-  window.film = { duration, render, ready, scenes: reel.map(({ name, at, dur }) => ({ name, at, dur })) };
+  window.film = { duration, render, ready, go, seek, scenes: reel.map(({ name, at, dur }) => ({ name, at, dur })) };
   fit();
   show();
   /* 그림이나 글꼴 하나를 못 받아도 재생은 한다. 녹화할 때는 film.ready의 실패를 그대로 받아 멈춘다. */
